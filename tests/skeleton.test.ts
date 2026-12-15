@@ -18,9 +18,9 @@ test('naming constants are unified', () => {
   assert.equal(REMOTE_SERVICE_KEY, 'dshDeepseekChatEntry')
 })
 
-test('manifest targets the 0.2.2 line only and keeps distribution rules', () => {
+test('manifest targets the 0.3.0 line and keeps distribution rules', () => {
   assert.equal(manifest.name, 'dsh-deepseek-chat-entry')
-  assert.equal(manifest.engines.dsh, '>=0.2.2-rc.1 <0.2.3-0')
+  assert.equal(manifest.engines.dsh, '^0.3.0-rc.2')
   for (const peer of ['@deepseek-ai/dsh-credentials', '@deepseek-ai/dsh-typert-protocol', '@deepseek-ai/dsh-typert-registry']) {
     assert.equal(manifest.peerDependencies[peer], manifest.engines.dsh)
   }

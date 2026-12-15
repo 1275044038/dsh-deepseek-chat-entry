@@ -20,7 +20,7 @@
 4. 未登录或 token 过期时会优雅报错并阻止发送，提示打开聊天面板刷新登录。
 
 ## 安装
-在 DSH 桌面版（0.2.2 线）的插件管理里填入下面任意一种 spec（任选其一）：
+在 DSH 桌面版（0.3.0 线）的插件管理里填入下面任意一种 spec（任选其一）：
 
 | 方式 | 填入内容 |
 | --- | --- |
@@ -66,7 +66,7 @@ https://chat.deepseek.com website while keeping the native DSH session list, rig
   @-reference feature reads only the single conversation you explicitly select to produce a summary; the
   website token stays Host-side and is never exposed to the model.
 
-Install from the DSH Desktop (0.2.2 line) plugin manager with any one of these specs:
+Install from the DSH Desktop (0.3.0 line) plugin manager with any one of these specs:
 
 | Form | Spec |
 | --- | --- |

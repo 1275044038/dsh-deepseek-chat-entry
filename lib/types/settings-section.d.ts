@@ -4,4 +4,4 @@ import type { ChatEntryBridge } from './bridge.js';
 export declare function ChatEntrySettingsSection({ bridge, close, form }: PropsRuntime<'settings.section'> & {
     readonly bridge: ChatEntryBridge;
     form: ConfigForm<Record<string, never>>;
-}): import("react/jsx-runtime").JSX.Element;
+}): import("react").JSX.Element;
