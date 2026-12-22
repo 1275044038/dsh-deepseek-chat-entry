@@ -29,8 +29,8 @@
 | 方式 | 填入内容 |
 | --- | --- |
 | npm 包 | `dsh-deepseek-chat-entry` |
-| Release 压缩包（直链） | `https://github.com/1275044038/dsh-deepseek-chat-entry/releases/download/v0.1.0/dsh-deepseek-chat-entry-0.1.0.tgz` |
-| 本地压缩包 | 该 `.tgz` 的**绝对路径**（如 `D:\dsh-deepseek-chat-entry-0.1.0.tgz`） |
+| Release 压缩包（直链） | `https://github.com/1275044038/dsh-deepseek-chat-entry/releases/download/v0.2.0/dsh-deepseek-chat-entry-0.2.0.tgz` |
+| 本地压缩包 | 该 `.tgz` 的**绝对路径**（如 `D:\dsh-deepseek-chat-entry-0.2.0.tgz`） |
 | Git 仓库 | `https://github.com/1275044038/dsh-deepseek-chat-entry` |
 
 本地路径会被插件管理器拒绝，除非是绝对路径（相对路径报 `a local path must be absolute`）；
@@ -88,7 +88,7 @@ Install from the DSH Desktop (0.3.0 line) plugin manager with any one of these s
 | Form | Spec |
 | --- | --- |
 | npm package | `dsh-deepseek-chat-entry` |
-| Release tarball URL | `https://github.com/1275044038/dsh-deepseek-chat-entry/releases/download/v0.1.0/dsh-deepseek-chat-entry-0.1.0.tgz` |
+| Release tarball URL | `https://github.com/1275044038/dsh-deepseek-chat-entry/releases/download/v0.2.0/dsh-deepseek-chat-entry-0.2.0.tgz` |
 | Local tarball | the **absolute** path of that `.tgz` |
 | Git repository | `https://github.com/1275044038/dsh-deepseek-chat-entry` |
 
