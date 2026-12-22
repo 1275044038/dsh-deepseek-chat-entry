@@ -1,9 +1,14 @@
 {
   "meta": {
-    "title": "DeepSeek Chat"
+    "title": "AI Chat"
   },
   "ui": {
     "DeepSeek 聊天": "DeepSeek Chat",
+    "AI 聊天": "AI Chat",
+    "DeepSeek": "DeepSeek",
+    "智谱清言": "Zhipu Qingyan",
+    "千问": "Qwen",
+    "Kimi": "Kimi",
     "加载中": "Loading",
     "就绪": "Ready",
     "未登录": "Signed out",
@@ -11,6 +16,7 @@
     "刷新": "Refresh",
     "DeepSeek 官网聊天": "DeepSeek website chat",
     "正在加载 DeepSeek 官网…": "Loading the DeepSeek website…",
+    "正在加载网页…": "Loading the website…",
     "网页加载失败。请检查网络后点击刷新。": "The page failed to load. Check your connection and click Refresh.",
     "在 DSH 内使用 DeepSeek 官网聊天。登录记忆只保存官网授权的三个固定 key，不读聊天正文、Cookie 或密码。": "Chat on the real DeepSeek website inside DSH. Sign-in memory stores only the three fixed website authorization keys; never chat content, cookies, or passwords.",
     "官网登录记忆": "Website sign-in memory",
@@ -31,6 +37,7 @@
     "DeepSeek 对话": "DeepSeek Chats",
     "请先打开 DeepSeek 聊天面板登录官网。": "Open the DeepSeek chat panel and sign in to the website first.",
     "官网对话摘要生成失败。": "Failed to summarize the website conversation.",
-    "无效的官网对话引用。": "Invalid website conversation reference."
+    "无效的官网对话引用。": "Invalid website conversation reference.",
+    "请先切回 DeepSeek 标签再使用官网对话引用。": "Switch back to the DeepSeek tab to reference website conversations."
   }
 }

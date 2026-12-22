@@ -52,13 +52,16 @@ test('cordis patch id equals HOST_ENTRY_ID', () => {
 })
 
 test('locale meta titles and key coverage', () => {
-  assert.equal(en.meta.title, 'DeepSeek Chat')
-  assert.equal(zh.meta.title, 'DeepSeek 聊天')
+  assert.equal(en.meta.title, 'AI Chat')
+  assert.equal(zh.meta.title, 'AI 聊天')
   for (const key of Object.keys(zh.ui)) assert.equal(typeof en.ui[key], 'string', 'missing en translation: ' + key)
 })
 
 test('i18n translate and host language detection', () => {
   assert.equal(translate('en', 'DeepSeek 聊天'), 'DeepSeek Chat')
+  assert.equal(translate('en', 'AI 聊天'), 'AI Chat')
+  assert.equal(translate('en', '智谱清言'), 'Zhipu Qingyan')
+  assert.equal(translate('en', '千问'), 'Qwen')
   assert.equal(translate('zh-CN', 'DeepSeek 聊天'), 'DeepSeek 聊天')
   assert.equal(translate(null, '刷新'), '刷新')
   assert.equal(translate('en', '不存在的 key'), '不存在的 key')

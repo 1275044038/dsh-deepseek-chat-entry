@@ -1,5 +1,6 @@
-import type { DesktopBrowserReservation } from '@deepseek-ai/dsh-client-ui-sidebar-browser/types';
+import type { DesktopBrowserBridge, DesktopBrowserReservation } from '@deepseek-ai/dsh-client-ui-sidebar-browser/types';
 import type { ChatEntryBridge } from './bridge.js';
+export declare function getDesktopBrowserBridge(): DesktopBrowserBridge | undefined;
 export declare function websiteWorkspaceKey(accountId: string): string;
 export declare function websiteGuestAttributes(reservation: DesktopBrowserReservation): {
     name: string;

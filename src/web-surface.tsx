@@ -8,6 +8,7 @@ import {
   websiteSessionRestoreScript,
 } from './website-session.js'
 import { websiteEnvironmentNoticeScript } from './website-notice.js'
+import { vendorWorkspaceKey } from './vendors.js'
 
 const WEBSITE_URL = 'https://chat.deepseek.com/'
 const WEBSITE_ORIGIN = 'https://chat.deepseek.com'
@@ -20,7 +21,7 @@ interface WebsiteWebview extends HTMLElement {
   executeJavaScript(code: string): Promise<unknown>
 }
 
-function getDesktopBrowserBridge(): DesktopBrowserBridge | undefined {
+export function getDesktopBrowserBridge(): DesktopBrowserBridge | undefined {
   const desktop = (globalThis as typeof globalThis & {
     dshDesktop?: { protocolVersion?: number; browser?: DesktopBrowserBridge }
   }).dshDesktop
@@ -34,7 +35,7 @@ function getDesktopBrowserBridge(): DesktopBrowserBridge | undefined {
 // The shell caches one partition per workspace string for the whole process, so
 // releasing the guest keeps the website storage; the 3-key vault restores login.
 export function websiteWorkspaceKey(accountId: string): string {
-  return 'dsh-deepseek-chat-entry:' + accountId
+  return vendorWorkspaceKey('deepseek', accountId)
 }
 
 export function websiteGuestAttributes(reservation: DesktopBrowserReservation): {

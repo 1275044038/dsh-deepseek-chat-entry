@@ -16,6 +16,7 @@ import type { ChatEntryBridge, ChatEntryViewState, WebsiteSurfaceState } from '.
 import { ChatPanel } from './chat-panel.js'
 import { ChatEntryPanelIcon, ChatEntrySettingsIcon } from './icons.js'
 import { ChatEntrySettingsSection } from './settings-section.js'
+import { getActiveVendor, hydrateActiveVendor } from './vendor-selection.js'
 
 export const name = 'dsh-deepseek-chat-entry'
 export const inject = ['slots', 'layout', 'remote']
@@ -41,6 +42,9 @@ export function apply(ctx: Context): void {
   const nativeBrowser = desktopBrowser()
   // No desktop bridge (pure Web): do not register the nav row or any panel.
   if (!nativeBrowser) return
+  // Restore the remembered vendor before any panel mounts so the @ source
+  // follows the persisted choice even when the panel has never been opened.
+  hydrateActiveVendor()
   const lifetime = new AbortController()
   const listeners = new Set<() => void>()
   let disposed = false
@@ -343,6 +347,7 @@ export function apply(ctx: Context): void {
       list: listConversations,
       summarize: summarizeConversation,
       translate: text => translate(language, text),
+      isActive: () => getActiveVendor() === 'deepseek',
     })))
   })
   // The official sidebar wiring calls ctx.layout.selectPanel(id) when the row is
@@ -351,7 +356,7 @@ export function apply(ctx: Context): void {
   ctx.effect(() => {
     ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
       name: 'sidebar.panellist', id: CHAT_PANEL, order: 50,
-      label: () => translate(language, 'DeepSeek 聊天'),
+      label: () => translate(language, 'AI 聊天'),
     }, ChatEntryPanelIcon))
     ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: CHAT_PANEL, inject: () => ({ bridge }) }, ChatPanel))
     ctx.slots.inject('settings.section', () => {

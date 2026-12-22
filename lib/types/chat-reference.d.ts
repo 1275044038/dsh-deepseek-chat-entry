@@ -9,6 +9,8 @@ export interface ChatReferenceOps {
     /** Summarize one conversation with the current session model; throws to block send. */
     summarize(sessionId: string, conversationId: string, signal: AbortSignal): Promise<string>;
     translate(text: string): string;
+    /** @ references exist only while the DeepSeek tab is the active website vendor. */
+    isActive?(): boolean;
 }
 /** Build the @-reference source. Pure data + callbacks; all RPC lives in ops. */
 export declare function createChatReferenceSource(ops: ChatReferenceOps): InputTriggerSource;

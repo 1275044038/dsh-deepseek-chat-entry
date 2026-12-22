@@ -1,10 +1,13 @@
 {
   "name": "dsh-deepseek-chat-entry",
-  "version": "0.1.1",
-  "description": "DeepSeek website chat entry panel for DSH Desktop (desktop-only, runtime-gated)",
+  "version": "0.2.0",
+  "description": "AI website chat entry panel for DSH Desktop with DeepSeek, Zhipu Qingyan, Qwen and Kimi switching (desktop-only, runtime-gated)",
   "keywords": [
     "dsh",
     "deepseek",
+    "zhipu",
+    "qianwen",
+    "kimi",
     "chat",
     "dsh-plugin"
   ],

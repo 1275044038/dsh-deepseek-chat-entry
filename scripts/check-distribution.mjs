@@ -15,7 +15,7 @@ for (const hook of ['build', 'prepare', 'prepack', 'postpack', 'prepublish', 'pr
 assert(!manifest.workspaces, 'Git distribution must not require a workspace build')
 assert.deepEqual([...manifest.files].sort(), ['LICENSE', 'README.md', 'assets/icon.svg', 'cordis.patch.yml', 'lib', 'locale'])
 assert.equal(manifest.exports['./locale/*'], './locale/*')
-const expectedTitles = { en: 'DeepSeek Chat', 'zh-CN': 'DeepSeek 聊天' }
+const expectedTitles = { en: 'AI Chat', 'zh-CN': 'AI 聊天' }
 for (const [language, title] of Object.entries(expectedTitles)) {
   const locale = JSON.parse(await readFile(path.join(root, 'locale', `${language}.json`), 'utf8'))
   assert.equal(locale.meta.title, title, `locale ${language} meta.title`)

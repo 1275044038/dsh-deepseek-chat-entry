@@ -69,6 +69,28 @@ test('onPick inserts a session chip encoding session + conversation; drill is ig
   assert.equal(source.onPick(pick({ name: 'x', value: 'bad' })), undefined)
 })
 
+test('an inactive vendor hides candidates, ignores picks and blocks serialization', async () => {
+  let active = false
+  let listCalls = 0
+  let summarizeCalls = 0
+  const source = createChatReferenceSource(ops({
+    isActive: () => active,
+    list: async () => { listCalls++; return rows },
+    summarize: async () => { summarizeCalls++; return 'should not run' },
+  }))
+  assert.deepEqual(await source.candidates(session, req()), [])
+  assert.equal(listCalls, 0)
+  const [first] = await (async () => { active = true; return source.candidates(session, req()) })()
+  active = false
+  assert.equal(source.onPick(pick(first)), undefined)
+  const ref = JSON.stringify({ s: 'session-fixture', c: 'conv-1', t: '插件设计讨论' })
+  await assert.rejects(() => source.codec!.serialize(ref, new AbortController().signal), /请先切回 DeepSeek 标签/)
+  assert.equal(summarizeCalls, 0)
+  active = true
+  assert.equal(await source.codec!.serialize(ref, new AbortController().signal), 'should not run')
+  assert.equal(summarizeCalls, 1)
+})
+
 test('codec.serialize forwards the encoded ids and rejects on failure or a bad ref', async () => {
   const calls: { s: string; c: string }[] = []
   const source = createChatReferenceSource(ops({

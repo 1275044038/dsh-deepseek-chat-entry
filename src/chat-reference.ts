@@ -18,6 +18,8 @@ export interface ChatReferenceOps {
   /** Summarize one conversation with the current session model; throws to block send. */
   summarize(sessionId: string, conversationId: string, signal: AbortSignal): Promise<string>
   translate(text: string): string
+  /** @ references exist only while the DeepSeek tab is the active website vendor. */
+  isActive?(): boolean
 }
 
 interface CandidatePayload { c: string; t: string }
@@ -54,12 +56,14 @@ function formatUpdatedAt(ms: number): string {
 export function createChatReferenceSource(ops: ChatReferenceOps): InputTriggerSource {
   const section = () => ops.translate('DeepSeek 对话')
   const mention = (title: string): string => `@${section()}「${title}」`
+  const active = (): boolean => !ops.isActive || ops.isActive()
   return {
     trigger: '@',
     name: CHAT_REFERENCE_SOURCE,
     order: 60,
     showGroupTitle: false,
     async candidates(_session: ClientSessionContext, req: CandidateRequest): Promise<readonly InputTriggerCandidate[]> {
+      if (!active()) return []
       let rows: readonly WebsiteConversation[]
       try { rows = await ops.list(req.signal) }
       catch { return [] }
@@ -82,7 +86,7 @@ export function createChatReferenceSource(ops: ChatReferenceOps): InputTriggerSo
       return out
     },
     onPick(pick: InputTriggerPick): PickOutcome {
-      if (pick.action !== 'pick') return undefined
+      if (pick.action !== 'pick' || !active()) return undefined
       const payload = decodeCandidate(pick.candidate.value)
       if (!payload) return undefined
       const sessionId = String(pick.session.sessionId)
@@ -104,6 +108,7 @@ export function createChatReferenceSource(ops: ChatReferenceOps): InputTriggerSo
         return payload ? mention(payload.t || payload.c) : ref
       },
       async serialize(ref: string, signal: AbortSignal): Promise<string> {
+        if (!active()) throw new Error(ops.translate('请先切回 DeepSeek 标签再使用官网对话引用。'))
         const payload = decodeReference(ref)
         if (!payload) throw new Error(ops.translate('无效的官网对话引用。'))
         // A summarize failure rejects, which blocks the send (never a silent

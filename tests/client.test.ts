@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import type { Context } from '@deepseek-ai/cordis'
 import { apply } from '../src/client.js'
+import { selectActiveVendor } from '../src/vendor-selection.js'
 import type { ChatEntryBridge } from '../src/bridge.js'
 import type { AuthorizationState, WebsiteConversation, WebsiteSession } from '../src/protocol.js'
 import type { InputTriggerSource } from '@deepseek-ai/dsh-client-ui-input-trigger/client'
@@ -210,7 +211,7 @@ test('registers nav row, keyed main panel, settings section and icon without cal
     const nav = h.registration('sidebar.panellist:' + CHAT_PANEL)!
     assert.equal(nav.order, 50)
     assert.equal(nav.id, CHAT_PANEL)
-    assert.equal((nav.label as () => string)(), 'DeepSeek 聊天')
+    assert.equal((nav.label as () => string)(), 'AI 聊天')
     assert.equal(h.order.some(entry => entry.startsWith('panel:')), false)
   } finally { await h.dispose() }
 })
@@ -341,6 +342,19 @@ test('@ source lists official conversations, inserts a session chip and serializ
     assert.equal(source!.codec!.clipboardText(insert.ref), '@DeepSeek 对话「插件设计讨论」')
     // an invalid ref rejects (blocks send), never silently downgrades
     await assert.rejects(() => source!.codec!.serialize('not-json', signal))
+    // switching to another website vendor gates @ even for chips already inserted
+    selectActiveVendor('kimi')
+    try {
+      const listCallsBefore = h.referenceCalls.filter(c => c.method === 'list').length
+      assert.deepEqual(await source!.candidates(session, { query: '', position: 'leading', drilled: false, signal }), [])
+      assert.equal(h.referenceCalls.filter(c => c.method === 'list').length, listCallsBefore)
+      assert.equal(source!.onPick({ candidate: all[0], session, position: 'leading', via: 'menu', action: 'pick', span: { start: 0, end: 1, draftRev: 0 } as never }), undefined)
+      await assert.rejects(() => source!.codec!.serialize(insert.ref, signal), /请先切回 DeepSeek 标签/)
+      const summarizeCalls = h.referenceCalls.filter(c => c.method === 'summarize').length
+      assert.equal(summarizeCalls, 1, 'blocked serialization must not call the Host')
+    } finally {
+      selectActiveVendor('deepseek')
+    }
     // a list failure yields an empty menu rather than throwing
     h.referenceReplies.list = async () => ({ ok: false, error: { code: 'gateway/internal', message: 'boom' } })
     // bust the short cache by waiting is impractical; a fresh source call after cache expiry is covered in unit tests
