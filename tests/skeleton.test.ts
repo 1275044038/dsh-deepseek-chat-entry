@@ -18,9 +18,9 @@ test('naming constants are unified', () => {
   assert.equal(REMOTE_SERVICE_KEY, 'dshDeepseekChatEntry')
 })
 
-test('manifest targets the 0.3.0 line and keeps distribution rules', () => {
+test('manifest targets the 0.4.0 line and keeps distribution rules', () => {
   assert.equal(manifest.name, 'dsh-deepseek-chat-entry')
-  assert.equal(manifest.engines.dsh, '^0.3.0-rc.2')
+  assert.equal(manifest.engines.dsh, '^0.4.0-rc.1')
   for (const peer of ['@deepseek-ai/dsh-credentials', '@deepseek-ai/dsh-typert-protocol', '@deepseek-ai/dsh-typert-registry']) {
     assert.equal(manifest.peerDependencies[peer], manifest.engines.dsh)
   }
@@ -32,7 +32,7 @@ test('manifest targets the 0.3.0 line and keeps distribution rules', () => {
     '@deepseek-ai/dsh-api-gateway',
     '@deepseek-ai/dsh-client-ui-settings',
     '@deepseek-ai/dsh-client-ui-conversation',
-    '@deepseek-ai/dsh-client-ui-input-trigger',
+    '@deepseek-ai/dsh-client-input-trigger',
   ])
   assert.equal(manifest.exports['./client'].default, './lib/client.js')
   assert.equal(manifest.exports['./locale/*'], './locale/*')

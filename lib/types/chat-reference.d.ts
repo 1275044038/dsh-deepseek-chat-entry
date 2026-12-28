@@ -1,4 +1,4 @@
-import type { InputTriggerSource } from '@deepseek-ai/dsh-client-ui-input-trigger/client';
+import type { InputTriggerSource } from '@deepseek-ai/dsh-client-input-trigger/client';
 import type { WebsiteConversation } from './protocol.js';
 /** Unique @-source key. The group title row is hidden; candidates carry a
  * localized section heading instead, so no shared-locale registration is needed. */

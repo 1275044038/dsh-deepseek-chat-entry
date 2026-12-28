@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createChatReferenceSource, CHAT_REFERENCE_SOURCE, type ChatReferenceOps } from '../src/chat-reference.js'
 import type { WebsiteConversation } from '../src/protocol.js'
-import type { InputTriggerCandidate, InputTriggerPick } from '@deepseek-ai/dsh-client-ui-input-trigger/client'
+import type { InputTriggerCandidate, InputTriggerPick } from '@deepseek-ai/dsh-client-input-trigger/client'
 
 const rows: WebsiteConversation[] = [
   { id: 'conv-1', title: '插件设计讨论', updatedAt: 1735689600000 },

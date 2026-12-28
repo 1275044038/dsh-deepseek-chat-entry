@@ -5,7 +5,7 @@ import type {
   InputTriggerPick,
   InputTriggerSource,
   PickOutcome,
-} from '@deepseek-ai/dsh-client-ui-input-trigger/client'
+} from '@deepseek-ai/dsh-client-input-trigger/client'
 import type { WebsiteConversation } from './protocol.js'
 
 /** Unique @-source key. The group title row is hidden; candidates carry a

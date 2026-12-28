@@ -1,6 +1,6 @@
 {
   "name": "dsh-deepseek-chat-entry",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "AI website chat entry panel for DSH Desktop with DeepSeek, Zhipu Qingyan, Qwen and Kimi switching (desktop-only, runtime-gated)",
   "keywords": [
     "dsh",
@@ -19,7 +19,7 @@
   "packageManager": "pnpm@10.33.2",
   "engines": {
     "node": "^24.22.3 || >=26.13.1",
-    "dsh": "^0.3.0-rc.2"
+    "dsh": "^0.4.0-rc.1"
   },
   "main": "./lib/index.js",
   "types": "./lib/types/index.d.ts",
@@ -65,40 +65,40 @@
         "@deepseek-ai/dsh-api-gateway",
         "@deepseek-ai/dsh-client-ui-settings",
         "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-input-trigger"
+        "@deepseek-ai/dsh-client-input-trigger"
       ]
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.2.0",
-    "@deepseek-ai/dsh-credentials": "^0.3.0-rc.2",
-    "@deepseek-ai/dsh-typert-protocol": "^0.3.0-rc.2",
-    "@deepseek-ai/dsh-typert-registry": "^0.3.0-rc.2",
-    "@deepseek-ai/dsh-llm": "^0.3.0-rc.2",
-    "@deepseek-ai/schemastery": "^3.20.0"
+    "@deepseek-ai/cordis": "^4.3.0",
+    "@deepseek-ai/dsh-credentials": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-llm": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-typert-protocol": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-typert-registry": "^0.4.0-rc.1",
+    "@deepseek-ai/schemastery": "^3.21.0"
   },
   "dependencies": {
     "zod": "4.6.6"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.0",
-    "@deepseek-ai/dsh-api-gateway": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-layout": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-renderer": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-settings": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-sidebar": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-sidebar-browser": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-credentials": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-llm": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-session": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-session-projection": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-input-trigger": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-conversation": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-settings": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-typert-registry": "0.3.0-rc.2",
-    "@deepseek-ai/schemastery": "3.20.0",
+    "@deepseek-ai/cordis": "4.3.0",
+    "@deepseek-ai/dsh-api-gateway": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-input-trigger": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-layout": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-settings": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-sidebar": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-sidebar-browser": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-slots": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-credentials": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-llm": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-session": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-session-projection": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-settings": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-typert-protocol": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-typert-registry": "0.4.0-rc.1",
+    "@deepseek-ai/schemastery": "3.21.0",
     "@types/node": "24.0.0",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",

@@ -24,7 +24,7 @@
 5. 此能力仅支持 DeepSeek 标签；智谱清言、千问、Kimi 暂不支持 @ 引用官网对话。
 
 ## 安装
-在 DSH 桌面版（0.3.0 线）的插件管理里填入下面任意一种 spec（任选其一）：
+在 DSH 桌面版（0.4.0 线）的插件管理里填入下面任意一种 spec（任选其一）：
 
 | 方式 | 填入内容 |
 | --- | --- |
@@ -83,7 +83,7 @@ websites while keeping the native DSH session list, right bar and composer.
 - Generic vendor surfaces only load their official pages; they do not call DeepSeek-specific bridge
   methods and do not execute scripts to read page content.
 
-Install from the DSH Desktop (0.3.0 line) plugin manager with any one of these specs:
+Install from the DSH Desktop (0.4.0 line) plugin manager with any one of these specs:
 
 | Form | Spec |
 | --- | --- |

@@ -5,7 +5,7 @@ import { apply } from '../src/client.js'
 import { selectActiveVendor } from '../src/vendor-selection.js'
 import type { ChatEntryBridge } from '../src/bridge.js'
 import type { AuthorizationState, WebsiteConversation, WebsiteSession } from '../src/protocol.js'
-import type { InputTriggerSource } from '@deepseek-ai/dsh-client-ui-input-trigger/client'
+import type { InputTriggerSource } from '@deepseek-ai/dsh-client-input-trigger/client'
 import { CHAT_PANEL, CHAT_SETTINGS_SECTION, HOST_ENTRY_ID } from '../src/identity.js'
 
 const authorized = (id = 'A', epoch = 'grant-a'): AuthorizationState => ({ status: 'authorized', accountId: id, epoch, error: null })

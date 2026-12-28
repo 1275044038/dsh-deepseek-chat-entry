@@ -213,7 +213,7 @@ test('profile-scoped Host service binds strict methods, fences epochs and withdr
       name: 'fixture-missing-namespace-dependency', inject: ['remote'],
       apply: (child: typeof clientCtx) => child.remote.dshDeepseekChatEntry.authorization(metadata),
     })
-    await assert.rejects(Promise.resolve(missing), /remote\.dshDeepseekChatEntry.*without inject/)
+    await assert.rejects(Promise.resolve(missing), /remote[.:]dshDeepseekChatEntry.*without inject/)
     await missing.dispose()
     await unmount()
     assert.equal(clientCtx.get('remote.dshDeepseekChatEntry'), undefined)
